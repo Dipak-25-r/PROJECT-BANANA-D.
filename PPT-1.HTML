@@ -1,0 +1,606 @@
+phd_research_proposal_presentation_bio_diaper.html
+1
+100%
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhD Proposal: Banana Cellulose Biodegradable Diaper</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX chemical & mathematical equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Hind Vadodara', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .slide-aspect {
+            aspect-ratio: 16 / 9;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 3px;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-full { width: 100% !important; aspect-ratio: auto !important; height: auto !important; overflow: visible !important; }
+            body { background-color: white !important; color: black !important; }
+            .glass-card { background: white !important; border: 1px solid #ccc !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between custom-scrollbar">
+
+    <!-- Top Navigation Bar -->
+    <header class="no-print bg-slate-900/90 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg border border-emerald-500/30">
+                <i data-lucide="leaf" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">
+                    PhD Research Framework: Bio-Diaper Engineering
+                </h1>
+                <p class="text-xs text-slate-400">Banana Pseudo-Stem Biomass to 100% Compostable Hygiene Products</p>
+            </div>
+        </div>
+
+        <!-- Mode Toggle & Navigation Controls -->
+        <div class="flex items-center space-x-4">
+            <div class="bg-slate-800 p-1 rounded-lg border border-slate-700 flex text-xs">
+                <button id="btn-slide-mode" onclick="switchMode('slide')" class="px-3 py-1.5 rounded-md font-medium transition-all bg-emerald-600 text-white shadow-lg">
+                    <i data-lucide="presentation" class="w-3.5 h-3.5 inline mr-1"></i> Presentation 16:9
+                </button>
+                <button id="btn-doc-mode" onclick="switchMode('doc')" class="px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-white transition-all">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5 inline mr-1"></i> Full Report Doc
+                </button>
+            </div>
+
+            <button onclick="window.print()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Export PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full">
+
+        <!-- ================= PRESENTATION 16:9 VIEW ================= -->
+        <div id="presentation-view" class="space-y-6">
+            <!-- Slide Canvas Container -->
+            <div class="w-full slide-aspect bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col justify-between p-8 md:p-12 glass-card">
+                
+                <!-- Dynamic Slide Content Inserted via JS -->
+                <div id="slide-content" class="flex-1 overflow-y-auto custom-scrollbar pr-2">
+                    <!-- Default Slide 1 Rendered by JS -->
+                </div>
+
+                <!-- Slide Footer Controls -->
+                <div class="pt-4 mt-4 border-t border-slate-800/80 flex justify-between items-center text-xs text-slate-400 no-print">
+                    <div class="flex items-center space-x-2">
+                        <span id="slide-counter" class="font-mono bg-slate-800 px-2.5 py-1 rounded border border-slate-700 text-emerald-400">Slide 1 / 6</span>
+                        <span class="hidden md:inline text-slate-500">| PhD Thesis Proposal — Biochemical & Biomaterials Engineering</span>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <button onclick="prevSlide()" class="p-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg border border-slate-700 transition">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="nextSlide()" class="p-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition shadow-lg shadow-emerald-900/40">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide Thumbnails Bar -->
+            <div class="grid grid-cols-6 gap-3 no-print">
+                <button onclick="goToSlide(0)" class="slide-thumb p-3 bg-slate-800/80 hover:bg-slate-800 border-2 border-emerald-500 rounded-xl text-left transition">
+                    <p class="text-[10px] text-emerald-400 font-bold uppercase">Slide 1</p>
+                    <p class="text-xs font-semibold text-slate-200 truncate">પરિચય & સમસ્યા</p>
+                </button>
+                <button onclick="goToSlide(1)" class="slide-thumb p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl text-left transition">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase">Slide 2</p>
+                    <p class="text-xs font-semibold text-slate-200 truncate">સરખામણી મેટ્રિક્સ</p>
+                </button>
+                <button onclick="goToSlide(2)" class="slide-thumb p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl text-left transition">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase">Slide 3</p>
+                    <p class="text-xs font-semibold text-slate-200 truncate">કેમિકલ રિએક્શન્સ</p>
+                </button>
+                <button onclick="goToSlide(3)" class="slide-thumb p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl text-left transition">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase">Slide 4</p>
+                    <p class="text-xs font-semibold text-slate-200 truncate">3-Layer Arch</p>
+                </button>
+                <button onclick="goToSlide(4)" class="slide-thumb p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl text-left transition">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase">Slide 5</p>
+                    <p class="text-xs font-semibold text-slate-200 truncate">PhD સ્ટાન્ડર્ડ્સ</p>
+                </button>
+                <button onclick="goToSlide(5)" class="slide-thumb p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl text-left transition">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase">Slide 6</p>
+                    <p class="text-xs font-semibold text-slate-200 truncate">પાર્ટનરશિપ મોડેલ</p>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= FULL DOCUMENT VIEW (HIDDEN BY DEFAULT) ================= -->
+        <div id="document-view" class="hidden space-y-10 bg-slate-900 p-8 md:p-12 rounded-2xl border border-slate-800 text-slate-200">
+            <!-- Doc Header -->
+            <div class="border-b border-slate-800 pb-8 text-center space-y-3">
+                <div class="inline-block px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    PhD Scientific Proposal & Engineering Blueprint
+                </div>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+                    કેળાના કૃષિ કચરામાંથી બાયોડિગ્રેડેબલ ડાયપરનું નિર્માણ
+                </h1>
+                <p class="text-lg text-slate-400 max-w-3xl mx-auto">
+                    Design, Synthesis, and Characterization of a 100% Bio-based Superabsorbent Polymer (Bio-SAP) & Compostable Hygiene Core from Banana Pseudo-Stem Biomass
+                </p>
+            </div>
+
+            <!-- Doc Section 1 -->
+            <section class="space-y-4">
+                <h2 class="text-2xl font-bold text-emerald-400 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i> ૧. પ્લાસ્ટિક પ્રદૂષણની ગંભીરતા (The Environmental Crisis)
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-xl space-y-3">
+                        <h3 class="text-lg font-semibold text-rose-400">પરંપરાગત ડાયપરની સમસ્યા (Conventional Diapers)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            વિશ્વભરમાં દર વર્ષે ૨૦૦ અબજથી વધુ સિંગલ-યુઝ ડાયપર ફેંકી દેવામાં આવે છે. આ ડાયપરમાં વપરાતું <b>Polypropylene</b>, <b>Polyethylene</b> અને <b>Sodium Polyacrylate (Petrochemical SAP)</b> કુદરતી રીતે નષ્ટ થવા માટે <b>૩૦૦ થી ૫૦૦ વર્ષ</b> લે છે. આ પ્રક્રિયા દરમિયાન કરોડો ટન માઇક્રોપ્લાસ્ટિક્સ જમીન અને પીવાના પાણીના સ્રોતમાં ભળી જાય છે.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl space-y-3 border-emerald-500/30">
+                        <h3 class="text-lg font-semibold text-emerald-400">કેળાના બાયો-ડાયપરનો ઉકેલ (Bio-Diaper Solution)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            ભારતમાં કેળાની ખેતી પછી દર વર્ષે કરોડો ટન <b>કેળાના થડ (Pseudo-stem)</b> ફેંકી દેવાય છે. આ કૃષિ કચરામાંથી ઉચ્ચ શુદ્ધતા ધરાવતું <b>સેલ્યુલોઝ ફાઇબર</b> કાઢીને બાયોડિગ્રેડેબલ ડાયપર બનાવી શકાય છે, જે માત્ર <b>૯૦ દિવસમાં જમીનમાં ભળીને કુદરતી ખાતર</b> બની જાય છે.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Doc Section 2 -->
+            <section class="space-y-4">
+                <h2 class="text-2xl font-bold text-emerald-400 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <i data-lucide="bar-chart-3" class="w-6 h-6"></i> ૨. સરખામણી ચાર્ટ (Comparative Metrics Matrix)
+                </h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-300 border border-slate-800 rounded-xl overflow-hidden">
+                        <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="p-4 border-b border-slate-700">પરિમાણ (Parameter)</th>
+                                <th class="p-4 border-b border-slate-700 text-rose-400">પરંપરાગત ડાયપર (Petrochemical)</th>
+                                <th class="p-4 border-b border-slate-700 text-emerald-400">કેળા આધારિત બાયો-ડાયપર (Proposed)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-4 font-medium text-white">મુખ્ય કાચો માલ</td>
+                                <td class="p-4">ક્રૂડ ઓઇલ બાય-પ્રોડક્ટ્સ (Polypropylene, SAP)</td>
+                                <td class="p-4">કેળાના થડનો કચરો (Banana Pseudo-stem)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-4 font-medium text-white">વિઘટન સમય (Compostability)</td>
+                                <td class="p-4 text-rose-300">૩૦૦ થી ૫૦૦ વર્ષ (Non-biodegradable)</td>
+                                <td class="p-4 text-emerald-300 font-bold">&lt; ૯૦ દિવસ (100% Compostable)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-4 font-medium text-white">શોષણ ક્ષમતા (Absorption Capacity)</td>
+                                <td class="p-4">~૩૦ g/g (Petrochemical SAP)</td>
+                                <td class="p-4">&gt; ૨૫ g/g (Modified Bio-SAP Hydrogel)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-4 font-medium text-white">ત્વચા પર અસર (Dermatological Impact)</td>
+                                <td class="p-4">રૅશેસ અને એલર્જીનું જોખમ (Chemical additives)</td>
+                                <td class="p-4 text-emerald-300">100% Hypoallergenic અને કેમિકલ-ફ્રી</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Doc Section 3 -->
+            <section class="space-y-4">
+                <h2 class="text-2xl font-bold text-emerald-400 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <i data-lucide="flask-conical" class="w-6 h-6"></i> ૩. બાયોકેમિકલ એન્જિનિયરિંગ પ્રક્રિયા અને કેમિકલ રિએક્શન્સ
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-xl space-y-4 border-l-4 border-l-emerald-500">
+                        <h3 class="text-lg font-bold text-white">તબક્કો ૧: સેલ્યુલોઝ એક્સટ્રેક્શન અને ડીલિગ્નિફિકેશન</h3>
+                        <p class="text-sm text-slate-300">
+                            કેળાના થડમાં ~૬૦-૬૫% સેલ્યુલોઝ, ૨૦% હેમીસેલ્યુલોઝ અને ૧૫% લિગ્નિન હોય છે. લિગ્નિન પાણીને શોષવામાં અવરોધરૂપ હોવાથી તેને અલ્કાલી પ્રોસેસિંગ વડે દૂર કરવામાં આવે છે:
+                        </p>
+                        <div class="bg-slate-950 p-4 rounded-lg font-mono text-center text-sm text-amber-300 border border-slate-800">
+                            $$\text{Lignin-Cellulose Complex} + \text{NaOH} \xrightarrow{80-90^\circ\text{C}, 2\text{ hrs}} \text{Purified Cellulose} + \text{Soluble Sodium Lignate}$$
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl space-y-4 border-l-4 border-l-teal-500">
+                        <h3 class="text-lg font-bold text-white">તબક્કો ૨: Carboxymethylation (CMC Synthesis)</h3>
+                        <p class="text-sm text-slate-300">
+                            શુદ્ધ સેલ્યુલોઝને મોનોક્લોરોએસેટિક એસિડ ($\text{ClCH}_2\text{COOH}$) સાથે પ્રક્રિયા કરાવી કારબોક્સિમાઇથાઇલ સેલ્યુલોઝ (CMC) બનાવવામાં આવે છે:
+                        </p>
+                        <div class="bg-slate-950 p-4 rounded-lg font-mono text-center text-sm text-emerald-300 border border-slate-800">
+                            $$\text{Cell-OH} + \text{ClCH}_2\text{COOH} + \text{NaOH} \rightarrow \text{Cell-O-CH}_2\text{COONa} + \text{NaCl} + \text{H}_2\text{O}$$
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl space-y-4 border-l-4 border-l-cyan-500">
+                        <h3 class="text-lg font-bold text-white">તબક્કો ૩: Non-toxic Citric Acid Cross-linking (Bio-SAP Hydrogel)</h3>
+                        <p class="text-sm text-slate-300">
+                            CMC મોલેક્યુલ્સને ૧૨૦°C તાપમાને સિટ્રિક એસિડ ($\text{C}_6\text{H}_8\text{O}_7$) સાથે ક્રોસ-લિંક કરીને 3D સ્પોન્જ જેવું નેટવર્ક તૈયાર કરાય છે. તેમાં રહેલા નેગેટિવ ચાર્જ ($-\text{COO}^-$) ઓસ્મોટિક દબાણથી પ્રવાહીને સોંષીને સોલિડ જેલમાં ફેરવે છે.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Doc Section 4 -->
+            <section class="space-y-4">
+                <h2 class="text-2xl font-bold text-emerald-400 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <i data-lucide="layers" class="w-6 h-6"></i> ૪. ડાયપરની ત્રિ-સ્તરીય રચના (3-Layer Core Architecture)
+                </h2>
+                
+                <!-- SVG Diagram Architecture -->
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex justify-center">
+                    <svg viewBox="0 0 800 320" class="w-full max-w-2xl">
+                        <!-- Top Sheet -->
+                        <rect x="50" y="40" width="700" height="50" rx="10" fill="#10b981" opacity="0.8"/>
+                        <text x="400" y="70" fill="#ffffff" font-weight="bold" font-size="16" text-anchor="middle">૧. ટોપ શીટ (Non-woven PLA / Banana Micro-fiber) — Rapid Acquisition</text>
+                        
+                        <!-- Core Hydrogel -->
+                        <rect x="50" y="110" width="700" height="100" rx="10" fill="#0284c7" opacity="0.8"/>
+                        <circle cx="150" cy="160" r="15" fill="#38bdf8"/>
+                        <circle cx="300" cy="160" r="20" fill="#38bdf8"/>
+                        <circle cx="480" cy="160" r="18" fill="#38bdf8"/>
+                        <circle cx="650" cy="160" r="15" fill="#38bdf8"/>
+                        <text x="400" y="155" fill="#ffffff" font-weight="bold" font-size="16" text-anchor="middle">૨. એબ્ઝોર્બન્ટ કોર (Bio-SAP Hydrogel 70% + Banana Fluff Pulp 30%)</text>
+                        <text x="400" y="180" fill="#e0f2fe" font-size="12" text-anchor="middle">Liquid Lock Under Pressure (&gt;18 g/g at 0.3 psi)</text>
+
+                        <!-- Backsheet -->
+                        <rect x="50" y="230" width="700" height="50" rx="10" fill="#0d9488" opacity="0.8"/>
+                        <text x="400" y="260" fill="#ffffff" font-weight="bold" font-size="16" text-anchor="middle">૩. વોટરપ્રૂફ બેક-શીટ (PLA / PHA Bioplastic + Banana Fibrils Film)</text>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Doc Section 5 -->
+            <section class="space-y-4">
+                <h2 class="text-2xl font-bold text-emerald-400 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <i data-lucide="check-circle-2" class="w-6 h-6"></i> ૫. PhD ટેસ્ટિંગ સ્ટાન્ડર્ડ્સ અને ભાગીદારી મોડેલ
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-xl space-y-3">
+                        <h3 class="text-lg font-bold text-emerald-400">પ્રમાણિત ISO/ASTM ટેસ્ટિંગ</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li><b>ISO 17190:</b> Centrifuge Retention Capacity (CRC) &gt; 25 g/g.</li>
+                            <li><b>ASTM F2298:</b> Absorbency Under Load (AUL) &gt; 18 g/g at 0.3 psi.</li>
+                            <li><b>ISO 14855:</b> ૯૦ દિવસમાં &gt; ૯૦% કમ્પોસ્ટિંગ રેટ.</li>
+                            <li><b>ISO 10993:</b> Cytotoxicity & Skin Rash Safety.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl space-y-3">
+                        <h3 class="text-lg font-bold text-teal-400">ભાગીદારી મોડેલ (Partnership Network)</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li><b>R&D Partner:</b> યુનિવર્સિટી બાયોકેમિકલ & મટીરિયલ એન્જિનિયરિંગ લેબ.</li>
+                            <li><b>Raw Material Partner:</b> કેળાના ઉત્પાદક ખેડૂતો & કૃષિ કો-ઓપરેટિવ્સ.</li>
+                            <li><b>Industrial Scaling:</b> બાયો-પ્લાસ્ટિક અને નોન-વોવન ટેક્સટાઇલ મેન્યુફેક્ચરર્સ.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print bg-slate-950 border-t border-slate-800 py-4 px-6 text-center text-xs text-slate-500">
+        <p>PhD Research Framework Proposal | Developed for Biomaterials & Biochemical Engineering Research</p>
+    </footer>
+
+    <!-- SCRIPT FOR SLIDE PRESENTATION & INTERACTION -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Slide Deck Data
+        const slides = [
+            // Slide 1
+            {
+                title: "૧. પરિચય અને પ્લાસ્ટિક પ્રદૂષણની ગંભીરતા",
+                subtitle: "Introduction & Pollution Context",
+                content: `
+                    <div class="grid md:grid-cols-2 gap-6 h-full items-center">
+                        <div class="space-y-4">
+                            <div class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-full text-xs font-semibold">
+                                ગંભીર પર્યાવરણીય સમસ્યા
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">દર વર્ષે ૨૦૦ અબજ પ્લાસ્ટિક ડાયપર લેન્ડફિલમાં જાય છે</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                હાલના ડાયપરમાં વપરાતું <b>Polypropylene</b> અને <b>Petrochemical SAP (Sodium Polyacrylate)</b> કુદરતમાં નાશ પામવા માટે <b>૩૦૦ થી ૫૦૦ વર્ષ</b> લે છે. આ પ્રક્રિયાથી જમીન અને પાણીમાં માઇક્રોપ્લાસ્ટિક ફેલાય છે.
+                            </p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl border-emerald-500/30 bg-emerald-950/20 space-y-4">
+                            <div class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold">
+                                બાયો-ડાયપરનો ઉકેલ
+                            </div>
+                            <h3 class="text-xl font-bold text-emerald-300">કેળાના થડમાંથી ૧૦૦% કમ્પોસ્ટેબલ ડાયપર</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                કેળાની ખેતી પછી ફેંકી દેવાતા <b>Pseudo-stem (થડ)</b> ના સેલ્યુલોઝમાંથી બનાવેલું આ ડાયપર માત્ર <b>૯૦ દિવસમાં જમીનમાં ભળીને ખાતર</b> બની જાય છે.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 2
+            {
+                title: "૨. પરંપરાગત ડાયપર vs કેળાના બાયો-ડાયપર",
+                subtitle: "Comparative Metrics Matrix",
+                content: `
+                    <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/80">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="p-4">પેરામીટર (Parameter)</th>
+                                    <th class="p-4 text-rose-400">પરંપરાગત પ્લાસ્ટિક ડાયપર</th>
+                                    <th class="p-4 text-emerald-400">કેળા આધારિત બાયો-ડાયપર</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr>
+                                    <td class="p-4 font-semibold text-white">મુખ્ય કાચો માલ</td>
+                                    <td class="p-4 text-slate-400">પેટ્રોલિયમ બાય-પ્રોડક્ટ્સ (Polypropylene)</td>
+                                    <td class="p-4 text-emerald-300 font-semibold">કેળાના થડનો કચરો (Cellulose)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-white">વિઘટન સમય</td>
+                                    <td class="p-4 text-rose-300">૩૦૦ થી ૫૦૦ વર્ષ</td>
+                                    <td class="p-4 text-emerald-400 font-bold">&lt; ૯૦ દિવસ (100% Compostable)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-white">પર્યાવરણીય અસર</td>
+                                    <td class="p-4 text-slate-400">માઇક્રોપ્લાસ્ટિક અને ટોક્સિક વેસ્ટ</td>
+                                    <td class="p-4 text-emerald-300">ઝીરો વેસ્ટ / કુદરતી સોઇલ ખાતર</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-white">ત્વચા પર સુરક્ષા</td>
+                                    <td class="p-4 text-slate-400">કેમિકલ રૅશેસનું જોખમ</td>
+                                    <td class="p-4 text-emerald-300">100% Hypoallergenic & Eco-friendly</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            // Slide 3
+            {
+                title: "૩. બાયોકેમિકલ પ્રક્રિયા અને રાસાયણિક સમીકરણો",
+                subtitle: "Chemical Synthesis & Hydrogel Reaction Mechanisms",
+                content: `
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500 space-y-2">
+                            <h4 class="font-bold text-emerald-300 text-sm">૧. Alkaline Delignification (સેલ્યુલોઝ શુદ્ધિકરણ)</h4>
+                            <div class="bg-slate-950 p-3 rounded font-mono text-center text-xs text-amber-300">
+                                $$\\text{Lignin-Cellulose Complex} + \\text{NaOH} \\xrightarrow{80-90^\\circ\\text{C}} \\text{Purified Cellulose} + \\text{Sodium Lignate}$$
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl border-l-4 border-l-teal-500 space-y-2">
+                            <h4 class="font-bold text-teal-300 text-sm">૨. Carboxymethylation (CMC Synthesis)</h4>
+                            <div class="bg-slate-950 p-3 rounded font-mono text-center text-xs text-emerald-300">
+                                $$\\text{Cell-OH} + \\text{ClCH}_2\\text{COOH} + \\text{NaOH} \\rightarrow \\text{Cell-O-CH}_2\\text{COONa} + \\text{NaCl} + \\text{H}_2\\text{O}$$
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl border-l-4 border-l-cyan-500 space-y-2">
+                            <h4 class="font-bold text-cyan-300 text-sm">૩. Non-toxic Citric Acid Cross-linking (Bio-SAP Gel)</h4>
+                            <p class="text-xs text-slate-300">
+                                CMC ને સિટ્રિક એસિડ સાથે ૧૨૦°C પર ક્રોસ-લિંક કરવાથી 3D-હાઇડ્રોજેલ બને છે જે નેગેટિવ ચાર્જ ($-\\text{COO}^-$) ના લીધે ઓસ્મોટિક પ્રેશરથી પ્રવાહીને સોંષીને જેલમાં ફેરવે છે.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 4
+            {
+                title: "૪. ડાયપરની ત્રિ-સ્તરીય રચના (3-Layer Core Architecture)",
+                subtitle: "Engineering Layer Specification",
+                content: `
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="glass-card p-5 rounded-xl border-t-4 border-t-emerald-500 space-y-2">
+                            <div class="text-xs font-bold text-emerald-400">સ્તર ૧ (Top Sheet)</div>
+                            <h4 class="font-bold text-white text-base">Non-woven PLA / Banana Fiber</h4>
+                            <p class="text-xs text-slate-300">ત્વચા તરફનું મજબૂત અને નરમ સ્તર જે પ્રવાહીને ઝડપથી અંદર જવા દે છે અને ત્વચાને સૂકી રાખે છે.</p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-xl border-t-4 border-t-sky-500 space-y-2">
+                            <div class="text-xs font-bold text-sky-400">સ્તર ૨ (Absorbent Core)</div>
+                            <h4 class="font-bold text-white text-base">Bio-SAP Gel + Fluff Pulp</h4>
+                            <p class="text-xs text-slate-300">૭૦% બાયો-એસએપી હાઇડ્રોજેલ અને ૩૦% કેળાનું પલ્પ, જે દબાણ હેઠળ પણ પ્રવાહીને લોક રાખે છે.</p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-xl border-t-4 border-t-teal-500 space-y-2">
+                            <div class="text-xs font-bold text-teal-400">સ્તર ૩ (Back Sheet)</div>
+                            <h4 class="font-bold text-white text-base">PLA / PHA Bioplastic Film</h4>
+                            <p class="text-xs text-slate-300">૧૦૦% વોટરપ્રૂફ છતાં હવાની અવરજવર થવા દેતું કમ્પોસ્ટેબલ બાયો-પ્લાસ્ટિક સ્તર.</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 5
+            {
+                title: "૫. PhD લેવલ પ્રોટોકોલ અને ટેસ્ટિંગ સ્ટાન્ડર્ડ્સ",
+                subtitle: "International ISO/ASTM Validation Standards",
+                content: `
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="glass-card p-4 rounded-xl space-y-2">
+                            <div class="text-xs font-bold text-emerald-400">ISO 17190 Standard</div>
+                            <h4 class="font-bold text-white text-sm">Centrifuge Retention Capacity (CRC)</h4>
+                            <p class="text-xs text-slate-300">૧ ગ્રામ બાયો-એસએપી હાઇડ્રોજેલ સેન્ટ્રીફ્યુજિંગ પછી પણ &gt; ૨૫ ગ્રામ પ્રવાહી પકડી રાખે તે જરૂરી છે.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl space-y-2">
+                            <div class="text-xs font-bold text-teal-400">ASTM F2298 Standard</div>
+                            <h4 class="font-bold text-white text-sm">Absorbency Under Load (AUL)</h4>
+                            <p class="text-xs text-slate-300">બાળકના ૦.૩ psi દબાણ હેઠળ પણ ડાયપરમાથી પ્રવાહી બહાર ન આવે તે ચકાસવું (&gt; ૧૮ g/g).</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl space-y-2">
+                            <div class="text-xs font-bold text-cyan-400">ISO 14855 Standard</div>
+                            <h4 class="font-bold text-white text-sm">Aerobic Biodegradability Rate</h4>
+                            <p class="text-xs text-slate-300">કમ્પોસ્ટિંગ વાતાવરણમાં ૯૦ દિવસની અંદર &gt; ૯૦% જૈવિક વિઘટન સાબિત કરવું.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl space-y-2">
+                            <div class="text-xs font-bold text-indigo-400">ISO 10993 Standard</div>
+                            <h4 class="font-bold text-white text-sm">Biocompatibility & Cytotoxicity</h4>
+                            <p class="text-xs text-slate-300">બાળકની સંવેદનશીલ ત્વચા માટે ઝીરો ઈરિટેશન અને સંપૂર્ણ સુરક્ષા સાબિત કરવી.</p>
+                        </div>
+                    </div>
+                `
+            },
+            // Slide 6
+            {
+                title: "૬. રોડમેપ અને ભાગીદારી મોડેલ (Stakeholders)",
+                subtitle: "Commercialization & Academic Partnership Framework",
+                content: `
+                    <div class="grid md:grid-cols-3 gap-4 text-center">
+                        <div class="glass-card p-5 rounded-xl space-y-3">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">1</div>
+                            <h4 class="font-bold text-white text-sm">R&D & Academics</h4>
+                            <p class="text-xs text-slate-300">યુનિવર્સિટી બાયોકેમિકલ & મટીરિયલ સાયન્સ ડિપાર્ટમેન્ટ (જેલ સિંથેસિસ અને પેટેન્ટિંગ).</p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-xl space-y-3">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold">2</div>
+                            <h4 class="font-bold text-white text-sm">Raw Material Supply</h4>
+                            <p class="text-xs text-slate-300">કેળાના ઉત્પાદક ખેડૂતો અને કૃષિ મંડળીઓ સાથે કાચા થડના પુરવઠા માટે જોડાણ.</p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-xl space-y-3">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">3</div>
+                            <h4 class="font-bold text-white text-sm">Industrial Scaling</h4>
+                            <p class="text-xs text-slate-300">બાયો-પ્લાસ્ટિક અને નોન-વોવન ટેક્સટાઇલ ઈન્ડસ્ટ્રી સાથે માસ પ્રોડક્શન મોડેલ.</p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function renderSlide(index) {
+            const slide = slides[index];
+            const contentContainer = document.getElementById('slide-content');
+            
+            contentContainer.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-400 uppercase tracking-widest">${slide.subtitle}</span>
+                        <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">${slide.title}</h2>
+                    </div>
+                    <div>
+                        ${slide.content}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('slide-counter').innerText = `Slide ${index + 1} / ${slides.length}`;
+            
+            // Update Thumbnail active states
+            const thumbs = document.querySelectorAll('.slide-thumb');
+            thumbs.forEach((thumb, idx) => {
+                if (idx === index) {
+                    thumb.classList.add('border-emerald-500', 'border-2');
+                    thumb.classList.remove('border-slate-700');
+                } else {
+                    thumb.classList.remove('border-emerald-500', 'border-2');
+                    thumb.classList.add('border-slate-700');
+                }
+            });
+
+            // Re-render MathJax formulas
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                renderSlide(currentSlide);
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            renderSlide(currentSlide);
+        }
+
+        function switchMode(mode) {
+            const presView = document.getElementById('presentation-view');
+            const docView = document.getElementById('document-view');
+            const btnSlide = document.getElementById('btn-slide-mode');
+            const btnDoc = document.getElementById('btn-doc-mode');
+
+            if (mode === 'slide') {
+                presView.classList.remove('hidden');
+                docView.classList.add('hidden');
+                btnSlide.className = "px-3 py-1.5 rounded-md font-medium transition-all bg-emerald-600 text-white shadow-lg";
+                btnDoc.className = "px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-white transition-all";
+            } else {
+                presView.classList.add('hidden');
+                docView.classList.remove('hidden');
+                btnDoc.className = "px-3 py-1.5 rounded-md font-medium transition-all bg-emerald-600 text-white shadow-lg";
+                btnSlide.className = "px-3 py-1.5 rounded-md font-medium text-slate-400 hover:text-white transition-all";
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize Slide 1
+        renderSlide(0);
+    </script>
+</body>
+</html>
